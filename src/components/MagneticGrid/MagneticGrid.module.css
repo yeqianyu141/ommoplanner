@@ -1,0 +1,52 @@
+.container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1; /* Behind doodle floats and notebook */
+  pointer-events: auto; /* allow hovers on empty areas */
+}
+
+/* 宽屏适应网格容器，铺满整个屏幕 */
+.gridContainer {
+  width: 100vw; 
+  height: 100vh;
+  padding: 4vw; /* 让外圈依然有恰到好处的留白 */
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* 改变为 6 列 */
+  grid-template-rows: repeat(5, 1fr); /* 改变为 5 行 */
+  box-sizing: border-box;
+}
+
+/* 扩大鼠标感应区域，体验更好 */
+.dotWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  cursor: default;
+}
+
+/* 初始状态：黑色细描边，无填充，尺寸再小 10% -> 这次再缩小 20% */
+.dot {
+  width: 9.6px;
+  height: 9.6px;
+  background-color: transparent;
+  border: 1.2px solid #1976D2; /* 用户指定的高级克莱因蓝 */
+  border-radius: 50%;
+  transition: all 0.25s ease-out;
+  will-change: transform, background-color;
+  pointer-events: none; /* 让wrapper去感应hover */
+}
+
+/* 交互状态：鼠标移到附近时，平滑变大10%并填充蓝色 */
+.dotWrapper:hover .dot {
+  transform: scale(1.1);
+  background-color: #1976D2; /* 变蓝 */
+  border-color: #1976D2; /* 变蓝 */
+}

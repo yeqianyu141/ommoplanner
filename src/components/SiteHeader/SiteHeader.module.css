@@ -1,0 +1,85 @@
+/* ==================== */
+/* 页眉 (Header) 核心样式 */
+/* ==================== */
+.siteHeader {
+    /* 改为 absolute，让页眉随第一页一起滚走，不再固定遮挡后续页面 */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px; /* 页眉高度 */
+    background-color: rgba(0, 0, 0, 0.95); /* 沉稳黑底，稍带通透感 */
+    backdrop-filter: blur(8px); /* 磨砂玻璃质感 */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); /* 适配暗色的阴影 */
+    
+    /* Grid 布局保证中间的菜单绝对居中 */
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 40px;
+    box-sizing: border-box;
+    z-index: 9999; /* 保证它盖在你的波点背景和贴纸上面 */
+    pointer-events: none; /* 让大部分透明区域的鼠标事件穿透以响应贴纸，但子元素要恢复 */
+}
+
+/* 1. 左侧 Logo */
+.headerLogo {
+    justify-self: start;
+    font-family: 'Inter', sans-serif; /* 改为先锋现代的无衬线体 */
+    font-style: normal; /* 取消斜体要求 */
+    font-size: 31px; /* 整体放大 20%，增强全屏霸气感 */
+    font-weight: 800; /* 加粗以强化无衬线体的张力 */
+    color: #ffffff; /* 纯白字 */
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    pointer-events: auto; /* 恢复可点击 */
+}
+
+/* 2. 中间导航栏 */
+.headerNav {
+    justify-self: center;
+    display: flex;
+    gap: 36px; /* 菜单项之间的间距 */
+    font-family: 'Helvetica Neue', Arial, sans-serif; /* 无衬线字体 */
+    pointer-events: auto; /* 恢复可点击 */
+}
+
+.headerNav a {
+    text-decoration: none;
+    font-size: 13.5px; /* 整体放大 20% */
+    text-transform: uppercase; /* 强制大写 */
+    letter-spacing: 1.2px;
+    color: #888; /* 默认灰色 */
+    padding-bottom: 4px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.headerNav a:hover {
+    color: #1976D2; /* 悬停变蓝 */
+}
+
+/* 选中的状态 */
+.headerNav a.active {
+    color: #1976D2; /* 变蓝 */
+    border-bottom: 1px solid #1976D2; /* 蓝色细下划线 */
+}
+
+/* 3. 右侧用户图标 */
+.headerIcon {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    pointer-events: auto; /* 恢复可点击 */
+}
+
+/* 纯手工用 SVG 画出截图里的那个圆圈小人 */
+.headerIcon svg {
+    width: 29px; /* 成比放大 20% */
+    height: 29px;
+    stroke: #ffffff; /* 白色线条图标 */
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}

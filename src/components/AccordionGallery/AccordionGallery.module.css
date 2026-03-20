@@ -1,0 +1,89 @@
+.accordionContainer {
+  display: flex;
+  width: 100%;
+  height: 100vh; /* 恢复占满整个屏幕，极致的沉浸感 */
+  padding: 0;
+  margin-bottom: 0;
+  font-family: 'Inter', sans-serif; /* 换成干净利落的无衬线字体 */
+  position: relative;
+  z-index: 10;
+  background-color: #0a0a0a; /* 彻底变为纯黑实心底，不透明 */
+}
+
+.accordionItem {
+  flex: 1; 
+  height: 100%;
+  border-right: 1px solid rgba(255, 255, 255, 0.15); /* 极简的实线细边框 */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 50px; /* 数字顶齐 */
+  background-color: #0a0a0a; /* 极简致黑实心背景 */
+  cursor: pointer;
+  transition: flex 0.8s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.4s ease;
+  overflow: hidden;
+}
+
+.accordionItem:last-child {
+  border-right: none;
+}
+
+/* 垂直排版的年份文字（位于顶部） */
+.yearLabel {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 1.6vw; /* 未选中时更小 */
+  font-weight: 400; /* 未选中时更细 */
+  color: #1976D2; /* 默认蓝色 */
+  letter-spacing: 3px;
+  transition: all 0.4s ease; /* 让字号和粗细也平滑过渡 */
+  z-index: 10;
+}
+
+/* 占位内容的容器（初始隐藏） */
+.contentWrapper {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* --- 悬停及激活时的交互变化 (Hover State) --- */
+.accordionItem:hover, .activeYear {
+  flex: 8; /* 悬停时变宽得更加夸张，凸显内容区 */
+  background-color: #181818; /* 微微变亮一点点的极致黑底 */
+}
+
+/* 悬停时显示内部的几何图形/贴纸 */
+.accordionItem:hover .contentWrapper, .activeYear .contentWrapper {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.accordionItem:hover .yearLabel, .activeYear .yearLabel {
+  color: #ffffff;
+  font-size: 2.8vw; /* 选中或悬停时变身为巨无霸字体 */
+  font-weight: 800; /* 选中或悬停时霸气加粗 */
+}
+
+/* --- 高级感几何占位图形 --- */
+.geoShape {
+  width: 20vw; /* 改用响应式尺寸，完美适配 Mac 的 16:10 屏幕宽度不会撑破 */
+  height: 25vw; /* 同时高度也会等比缩放，不会因为绝对 px 导致页面过长 */
+  background-color: #222222;
+  mix-blend-mode: screen; /* 针对暗色底适配 */
+}
+
+/* 搞几个不同的几何形区分一下，配合暗色底 */
+.shapeCircle { border-radius: 50%; background-color: #333333; }
+.shapeSquare { border-radius: 0; background-color: #444444; }
+.shapeArch { border-radius: 10vw 10vw 0 0; background-color: #2a2a2a; } /* 圆角同样响应式 */
+.shapeTriangle { clip-path: polygon(50% 0%, 0% 100%, 100% 100%); background-color: #111111; }
+.shapeStar { background-color: #ffffff; width: 14vw; height: 18vw; } /* 2026 特殊一点 */

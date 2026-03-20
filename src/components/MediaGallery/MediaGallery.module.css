@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;800&display=swap');
+
+.mwgEffect {
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    display: grid;
+    place-items: center;
+    background-color: #000; 
+    color: #F1F1F1;
+    font-family: 'Inter', sans-serif;
+    z-index: 10;
+}
+
+.bookOverlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 85vw;
+    height: 100vh;
+    background-image: url('/assets/book2.png?v=3');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center;
+    pointer-events: none; /* 让鼠标事件透过画册去触发底层网格 */
+    z-index: 1; /* 在Threejs(-1)之上，贴纸(2)之下 */
+}
+
+.header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    border-bottom: 1px solid #323232;
+    padding: 20px 40px;
+    color: #BAB8B9;
+    font-size: 22px;
+}
+
+.header div:nth-child(2) {
+    font-size: 26px;
+}
+
+.header div:last-child {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.button {
+    font-size: 14px;
+    text-transform: uppercase;
+    border-radius: 24px;
+    height: 48px;
+    gap: 10px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    width: max-content; 
+    cursor: pointer;
+}
+
+.button1 {
+    background-color: #232323;
+}
+
+.button2 {
+    border: 1px solid #323232;
+}
+
+.button img {
+    width: 22px;
+    height: auto;
+    display: block;
+    border-radius: 50%;
+}
+
+.medias {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1vw;
+    z-index: 2;
+}
+
+.medias img {
+    /* 恢复贴纸大尺寸，并确保图像不被裁切 */
+    width: 13vw; 
+    height: 13vw;
+    object-fit: contain; /* 关键：保留原图完整轮廓 */
+    display: block;
+    pointer-events: none;
+    will-change: transform;
+    filter: invert(1); /* 魔法反相：原本白底黑线的图瞬间变成酷炫的黑底白线 */
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 15px;
+        display: flex;
+        justify-content: space-between;
+    }
+    .header div:nth-child(2) {
+        display: none;
+    }
+    .medias {
+        gap: 2vw;
+    }
+    .medias img {
+        width: 18vw;
+        height: 18vw;
+    }
+}

@@ -1,0 +1,41 @@
+.doodleContainer {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  pointer-events: none; /* Ignore clicks so user interacts only with notebook/links */
+}
+
+.doodleImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.8;
+  filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.05));
+  transition: opacity 0.3s ease;
+}
+
+.showFallback {
+  border: 2px solid #ccc;
+  border-radius: 50%;
+}
+
+.fallbackText {
+  display: none;
+  font-size: 1rem;
+  color: #ccc;
+  text-align: center;
+}
+
+.showFallback .fallbackText {
+  display: block;
+}
+
+.fallen {
+  transform: translateY(120vh) rotate(20deg) !important;
+  opacity: 0 !important;
+  transition: transform 1.5s cubic-bezier(0.5, 0, 1, 1), opacity 1.5s ease-in !important;
+}
